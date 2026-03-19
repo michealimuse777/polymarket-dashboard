@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polymarket Dashboard</title>
+    <meta name="description" content="Real-time Polymarket prediction market dashboard with live prices, volume, and liquidity monitoring.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="logo">🔮 <span>Polymarket Dashboard</span></h1>
+                <span class="badge" id="status-badge">● Live</span>
+            </div>
+            <div class="header-right">
+                <div class="stat-card mini">
+                    <span class="stat-label">Markets</span>
+                    <span class="stat-value" id="total-markets">—</span>
+                </div>
+                <div class="stat-card mini">
+                    <span class="stat-label">Volume</span>
+                    <span class="stat-value" id="total-volume">—</span>
+                </div>
+                <div class="stat-card mini">
+                    <span class="stat-label">Liquidity</span>
+                    <span class="stat-value" id="total-liquidity">—</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Filters -->
+        <div class="filters">
+            <input type="text" id="search" class="search-input" placeholder="Search markets...">
+            <select id="category-filter" class="filter-select">
+                <option value="">All Categories</option>
+            </select>
+            <button class="refresh-btn" onclick="loadMarkets()">⟳ Refresh</button>
+        </div>
+
+        <!-- Markets Table -->
+        <div class="table-container">
+            <table class="markets-table" id="markets-table">
+                <thead>
+                    <tr>
+                        <th>Market</th>
+                        <th>YES</th>
+                        <th>NO</th>
+                        <th>Volume</th>
+                        <th>Liquidity</th>
+                        <th>Category</th>
+                    </tr>
+                </thead>
+                <tbody id="markets-body">
+                    <tr><td colspan="6" class="loading">Loading markets...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>
